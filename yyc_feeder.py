@@ -75,7 +75,8 @@ def build(state, public_id, now, max_age_days=7, net=NET):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--source", default=os.environ.get("MESHDASH_URL", "http://meshdash:8080/api/state"))
+    p.add_argument("--source", default=os.environ.get("MESHDASH_URL"), required=not os.environ.get("MESHDASH_URL"),
+                   help="MeshDash state URL (set by the deployment, not stored in this repo)")
     p.add_argument("--net", default=os.environ.get("MESH_NET", NET))
     p.add_argument("--upstream", default=os.environ.get("LAGOON_UPSTREAM", "/site"))
     p.add_argument("--output", type=Path, default=Path(os.environ.get("LAGOON_OUTPUT", "/site/public/data/snapshot.json")))

@@ -31,7 +31,7 @@ services:
       fetch:
         condition: service_completed_successfully
     environment:
-      MESHDASH_URL: ${MESHDASH_URL:-http://meshdash:8080/api/state}
+      MESHDASH_URL: ${MESHDASH_URL:?set MESHDASH_URL in the deployment environment}
       MESH_NET: ${MESH_NET:-YYC}
       LAGOON_UPSTREAM: /site
       LAGOON_OUTPUT: /site/public/data/snapshot.json
