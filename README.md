@@ -51,6 +51,11 @@ address and login live only in [MeshDash](https://meshdash.meshmonitoring.com/#t
 | YYC Clients (Crab Cove) | CLIENT, CLIENT_BASE, CLIENT_MUTE, CLIENT_HIDDEN |
 | YYC Others (Cabin Isle) | TRACKER, TAK, TAK_TRACKER, LOST_AND_FOUND, SENSOR, or role not reported yet |
 
+Only nodes heard on the **YYC** network are placed on the islands; nodes heard only on the Canadaverse MQTT are
+left out (they appear on [Canada Mesh](https://canadamesh.meshmonitoring.com/) instead). A node that hasn't sent its
+NodeInfo yet has no known role: it goes to YYC Others, unless it is an MQTT gateway, which goes to YYC Routers.
+Click a node to see its exact Meshtastic role ("unknown" = no NodeInfo yet).
+
 The left-hand **Roles** filters use Meshtastic roles (Router, Repeater, Client, Client mute, Tracker / TAK, Sensor,
 Unknown, Gateway (MQTT)); hover a filter to see what it covers. The inspector shows the exact role.
 
