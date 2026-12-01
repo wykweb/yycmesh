@@ -1,12 +1,12 @@
 # Calgary Mesh: YYC Meshtastic Krabs Lagoon, data read from MeshDash - https://bearclawyyc.meshmonitoring.com
 # No broker is contacted from this project; MeshDash is reached over the VPS's internal Docker network.
 # No secrets: both data sources are public read-only APIs.
-name: calgarymesh
+name: bearclawyyc
 
 services:
   fetch:            # one-shot: pinned upstream Krabs Lagoon + this repo
     image: alpine/git:latest
-    container_name: calgarymesh-fetch
+    container_name: bearclawyyc-fetch
     restart: "no"
     environment:
       UPSTREAM_REF: ${UPSTREAM_REF:-3347cfd}
@@ -25,7 +25,7 @@ services:
 
   feeder:           # relabels the page once, then rebuilds snapshot.json from MeshDash (YYC only) every minute
     image: python:3.12-alpine
-    container_name: calgarymesh-feeder
+    container_name: bearclawyyc-feeder
     restart: unless-stopped
     depends_on:
       fetch:
@@ -51,7 +51,7 @@ services:
 
   web:              # serves public/ only
     image: nginx:alpine
-    container_name: calgarymesh
+    container_name: bearclawyyc
     restart: unless-stopped
     depends_on:
       fetch:
