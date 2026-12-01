@@ -32,12 +32,12 @@ instead of LongFast. The same information is on the site's **About** tab.
 ## Where the data comes from
 
 Calgary Mesh does **not** connect to any MQTT broker. Every minute `yyc_feeder.py` reads the state of
-MeshDash over the VPS's internal Docker network and keeps only what MeshDash
-heard on the **YYC** network (the same set as MeshDash's "YYC" view; Custom is its main channel). The YYC broker's
-address and login live only in MeshDash's own deployment and appear nowhere in this repository.
+[MeshDash](https://meshdash.meshmonitoring.com/#traffic) over the VPS's internal Docker network and keeps only what [MeshDash](https://meshdash.meshmonitoring.com/#traffic)
+heard on the **YYC** network (the same set as [MeshDash](https://meshdash.meshmonitoring.com/#traffic)'s "YYC" view; Custom is its main channel). The YYC broker's
+address and login live only in [MeshDash](https://meshdash.meshmonitoring.com/#traffic)'s own deployment and appear nowhere in this repository.
 
-- **Nodes:** every YYC node heard in the last 7 days, with name and Meshtastic role from MeshDash.
-- **Links:** MeshDash's YYC links: direct RF receptions, traceroutes and NeighborInfo.
+- **Nodes:** every YYC node heard in the last 7 days, with name and Meshtastic role from [MeshDash](https://meshdash.meshmonitoring.com/#traffic).
+- **Links:** [MeshDash](https://meshdash.meshmonitoring.com/#traffic)'s YYC links: direct RF receptions, traceroutes and NeighborInfo.
 - **Gateways:** YYC nodes that uplink to MQTT (shown with the Gateway (MQTT) filter and in the inspector).
 - **Totals:** packets and active gateways over the last 24 hours, YYC only.
 - **Privacy:** node ids are salted hashes; no positions, node numbers, keys, message text or broker details are
