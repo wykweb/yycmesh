@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "derivedAt": "bearspaw",
+ "provenance": "Bearspaw Den Mesh artwork (MeshMonitoring); unused sprites are the original Canadaverse Lagoon artwork.",
+ "backdrops": [
+  {
+   "filename": "bearspaw-backdrop-768.338fec174d9e.webp",
+   "type": "image/webp",
+   "width": 768,
+   "height": 576,
+   "bytes": 133826
+  },
+  {
+   "filename": "bearspaw-backdrop-768.5f11ff16f6f7.avif",
+   "type": "image/avif",
+   "width": 768,
+   "height": 576,
+   "bytes": 87645
+  },
+  {
+   "filename": "bearspaw-backdrop-1280.13ef3dc7f301.webp",
+   "type": "image/webp",
+   "width": 1280,
+   "height": 960,
+   "bytes": 294190
+  },
+  {
+   "filename": "bearspaw-backdrop-1280.468a4283ed11.avif",
+   "type": "image/avif",
+   "width": 1280,
+   "height": 960,
+   "bytes": 186730
+  },
+  {
+   "filename": "bearspaw-backdrop-2048.0cedbfec3a85.webp",
+   "type": "image/webp",
+   "width": 2048,
+   "height": 1536,
+   "bytes": 507566
+  },
+  {
+   "filename": "bearspaw-backdrop-2048.ea86c539626b.avif",
+   "type": "image/avif",
+   "width": 2048,
+   "height": 1536,
+   "bytes": 324347
+  }
+ ],
+ "atlas": {
+  "filename": "bearspaw-runtime-atlas.e97b89fd8554.webp",
+  "type": "image/webp",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 276060,
+  "sprites": {
+   "clusterLarge": {
+    "x": 4,
+    "y": 4,
+    "width": 384,
+    "height": 384,
+    "source": "bearspaw/island-repeaters.png"
+   },
+   "clusterGlow": {
+    "x": 392,
+    "y": 4,
+    "width": 320,
+    "height": 320,
+    "source": "clusters/cluster-glow-320.png"
+   },
+   "clusterMedium": {
+    "x": 4,
+    "y": 392,
+    "width": 320,
+    "height": 320,
+    "source": "bearspaw/island-companions.png"
+   },
+   "clusterSmall": {
+    "x": 328,
+    "y": 392,
+    "width": 256,
+    "height": 256,
+    "source": "bearspaw/island-rooms.png"
+   },
+   "activeRing": {
+    "x": 588,
+    "y": 392,
+    "width": 128,
+    "height": 128,
+    "source": "effects/active-ring-128.png"
+   },
+   "staleRing": {
+    "x": 720,
+    "y": 392,
+    "width": 128,
+    "height": 128,
+    "source": "effects/stale-ring-128.png"
+   },
+   "nodeCompanion": {
+    "x": 852,
+    "y": 392,
+    "width": 96,
+    "height": 96,
+    "source": "bearspaw/node-companion.png"
+   },
+   "nodeObserver": {
+    "x": 4,
+    "y": 716,
+    "width": 96,
+    "height": 96,
+    "source": "bearspaw/node-other.png"
+   },
+   "nodeOther": {
+    "x": 104,
+    "y": 716,
+    "width": 96,
+    "height": 96,
+    "source": "bearspaw/node-other.png"
+   },
+   "nodeRepeater": {
+    "x": 204,
+    "y": 716,
+    "width": 96,
+    "height": 96,
+    "source": "bearspaw/node-repeater.png"
+   },
+   "nodeRoom": {
+    "x": 304,
+    "y": 716,
+    "width": 96,
+    "height": 96,
+    "source": "bearspaw/node-room.png"
+   },
+   "nodeRouter": {
+    "x": 404,
+    "y": 716,
+    "width": 96,
+    "height": 96,
+    "source": "nodes/node-router-96.png"
+   },
+   "labelPlate": {
+    "x": 504,
+    "y": 716,
+    "width": 192,
+    "height": 64,
+    "source": "clusters/iata-label-plate-192x64.png"
+   }
+  }
+ }
+}

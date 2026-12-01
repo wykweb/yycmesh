@@ -1,0 +1,99 @@
+# Calgary Mesh: YYC Meshtastic Krabs Lagoon, data read from MeshDash - https://calgarymesh.meshmonitoring.com
+# No broker is contacted from this project; MeshDash is reached over the VPS's internal Docker network.
+# No secrets: both data sources are public read-only APIs.
+name: calgarymesh
+
+services:
+  fetch:            # one-shot: pinned upstream Krabs Lagoon + this repo
+    image: alpine/git:latest
+    container_name: calgarymesh-fetch
+    restart: "no"
+    environment:
+      UPSTREAM_REF: ${UPSTREAM_REF:-3347cfd}
+      YYC_REF: ${YYC_REF:-main}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        rm -rf /site/* /site/.[!.]* 2>/dev/null || true
+        git clone -q https://github.com/n30nex/Krabs-Lagoon /site
+        git -C /site checkout -q "$$UPSTREAM_REF"
+        git clone -q --depth 1 --branch "$$YYC_REF" https://github.com/wykweb/yycmesh /site/yyc
+        echo "fetched upstream $$(git -C /site rev-parse --short HEAD), yycmesh $$(git -C /site/yyc rev-parse --short HEAD)"
+    volumes:
+      - site:/site
+
+  feeder:           # relabels the page once, then rebuilds snapshot.json from MeshDash (YYC only) every minute
+    image: python:3.12-alpine
+    container_name: calgarymesh-feeder
+    restart: unless-stopped
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+    environment:
+      MESHDASH_URL: ${MESHDASH_URL:-http://meshdash:8080/api/state}
+      MESH_NET: ${MESH_NET:-YYC}
+      LAGOON_UPSTREAM: /site
+      LAGOON_OUTPUT: /site/public/data/snapshot.json
+    command:
+      - sh
+      - -c
+      - |
+        python -I /site/yyc/brand_yyc.py /site/public/index.html
+        python -I /site/yyc/brand_canada.py /site/public/index.html
+        python -I /site/yyc/brand_calgary.py /site/public/index.html
+        exec python -I -u /site/yyc/yyc_feeder.py
+    volumes:
+      - site:/site
+    mem_limit: 256m
+    networks:
+      - traefik-proxy     # internal path to MeshDash
+
+  web:              # serves public/ only
+    image: nginx:alpine
+    container_name: calgarymesh
+    restart: unless-stopped
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+    command:
+      - sh
+      - -c
+      - |
+        cat > /etc/nginx/conf.d/default.conf <<'EOF'
+        server {
+          listen 80;
+          server_tokens off;
+          root /site/public;
+          index index.html;
+          add_header X-Content-Type-Options nosniff always;
+          add_header Referrer-Policy strict-origin-when-cross-origin always;
+          location = /data/snapshot.json { add_header Cache-Control "no-store" always; add_header X-Content-Type-Options nosniff always; }
+          location ~ /\. { deny all; }
+          location ~* \.(?:html|js|css|json)$ { add_header Cache-Control "no-cache" always; add_header X-Content-Type-Options nosniff always; }
+          location / { try_files $$uri $$uri/ =404; }
+        }
+        EOF
+        exec nginx -g 'daemon off;'
+    volumes:
+      - site:/site:ro
+    mem_limit: 64m
+    expose:
+      - "80"
+    networks:
+      - traefik-proxy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik-proxy
+      - traefik.http.routers.calgarymesh.rule=Host(`calgarymesh.meshmonitoring.com`)
+      - traefik.http.routers.calgarymesh.entrypoints=websecure
+      - traefik.http.routers.calgarymesh.tls=true
+      - traefik.http.routers.calgarymesh.tls.certresolver=letsencrypt
+      - traefik.http.services.calgarymesh.loadbalancer.server.port=80
+
+volumes:
+  site:
+
+networks:
+  traefik-proxy:
+    external: true
