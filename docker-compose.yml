@@ -42,6 +42,7 @@ services:
         python -I /site/yyc/brand_yyc.py /site/public/index.html
         python -I /site/yyc/brand_canada.py /site/public/index.html
         python -I /site/yyc/brand_calgary.py /site/public/index.html
+        python -I /site/yyc/nav_lagoons.py /site/public/index.html --current bearclawyyc
         exec python -I -u /site/yyc/yyc_feeder.py
     volumes:
       - site:/site
