@@ -32,7 +32,7 @@ instead of LongFast. The same information is on the site's **About** tab.
 ## Where the data comes from
 
 Calgary Mesh does **not** connect to any MQTT broker. Every minute `yyc_feeder.py` reads the state of
-[MeshDash](https://meshdash.meshmonitoring.com) over the VPS's internal Docker network and keeps only what MeshDash
+MeshDash over the VPS's internal Docker network and keeps only what MeshDash
 heard on the **YYC** network (the same set as MeshDash's "YYC" view; Custom is its main channel). The YYC broker's
 address and login live only in MeshDash's own deployment and appear nowhere in this repository.
 
@@ -61,11 +61,3 @@ Bearspaw art, neon links, 7-day view, header links), `brand_canada.py` (Meshtast
 `brand_calgary.py` (Calgary wording, role islands). `mt_feeder.py` is Canada Mesh's collector; here it only provides
 the shared Meshtastic role tables.
 
-## Run
-
-```sh
-docker compose up -d   # needs MeshDash on the same Docker network (traefik-proxy)
-```
-
-Settings: `MESHDASH_URL` (default `http://meshdash:8080/api/state`), `MESH_NET` (default `YYC`), `UPSTREAM_REF`.
-Tests: `python -m unittest discover tests` with `LAGOON_UPSTREAM` pointing at an upstream checkout.
