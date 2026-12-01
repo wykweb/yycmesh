@@ -25,6 +25,9 @@ class BrandTests(unittest.TestCase):
             self.assertIn('https://github.com/wykweb/yycmesh">GitHub</a>', html)
             self.assertIn('value="client_mute" /><span>Client mute</span>', html)
             self.assertNotIn('value="room"', html)
+            self.assertIn("<h3>Custom LongModTurbo settings</h3>", html)
+            self.assertIn("Frequency Override = <strong>902.6875 MHz</strong>", html)
+            self.assertIn('href="https://yycmesh.com/about"', html)
             for word in ("CoreScope", "Beacon", "Province", "province"):
                 self.assertNotIn(word, html)
             for rel, reps in brand_calgary.FILES.items():

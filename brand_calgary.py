@@ -8,7 +8,21 @@ import sys
 
 SITE = "https://bearclawyyc.meshmonitoring.com/"
 
+YYC_ABOUT = (
+    '<section><h3>YYC Mesh</h3><p>YYC Mesh is Calgary\'s custom Meshtastic mesh. It does not use the stock LongFast '
+    'preset: radios run custom <strong>LongModTurbo</strong> settings, and the main channel is <strong>Custom</strong> '
+    'instead of LongFast. More at <a href="https://yycmesh.com/">yycmesh.com</a> and '
+    '<a href="https://yycmesh.com/about">yycmesh.com/about</a>.</p></section>'
+    '<section><h3>Custom LongModTurbo settings</h3><p>Meshtastic app → Settings → LoRa:</p><ul>'
+    '<li>Use Preset = <strong>OFF</strong></li><li>Bandwidth = <strong>500</strong></li>'
+    '<li>Spread Factor = <strong>11</strong></li><li>Coding Rate = <strong>8</strong></li>'
+    '<li>Frequency Override = <strong>902.6875 MHz</strong></li></ul>'
+    '<p>The public channel uses the default Primary Channel 0 settings (<code>Key: AQ==</code>); '
+    'the main channel is named <strong>Custom</strong> instead of LongFast.</p></section>'
+)
+
 INDEX = [
+    ('<div class="about-grid">', '<div class="about-grid">' + YYC_ABOUT),
     ("<title>Canada Mesh | MeshMonitoring</title>", "<title>Calgary Mesh | MeshMonitoring</title>"),
     ("https://canadamesh.meshmonitoring.com/\" />", f"{SITE}\" />"),
     ('<strong>Canada Mesh</strong><span>Meshtastic · Krabs Lagoon by Canadaverse</span>',
@@ -19,14 +33,18 @@ INDEX = [
     ('<a href="https://canadamesh.meshmonitoring.com/">Canada Mesh</a>',
      '<a href="https://canadamesh.meshmonitoring.com/">Canada Mesh</a><a href="https://bearclawyyc.meshmonitoring.com/">Calgary Mesh</a>'),
     ('<a href="https://meshview2.meshmonitoring.com/">Packets</a>', '<a href="https://yycmeshview.meshmonitoring.com/">Packets</a>'),
-    ('<a href="https://meshview2.meshmonitoring.com/">MeshView</a>', '<a href="https://yycmeshview.meshmonitoring.com/">YYC MeshView</a>'),
+    ('<a href="https://meshview2.meshmonitoring.com/">MeshView</a>',
+     '<a href="https://yycmeshview.meshmonitoring.com/">YYC MeshView</a>'
+     '<a href="https://yycmesh.com/">YYC Mesh (official)</a><a href="https://yycmesh.com/about">About YYC Mesh</a>'),
     ('content="Explore Canada\'s Meshtastic mesh from the Canadaverse MQTT, one island per province."',
      'content="Explore Calgary\'s (YYC) Meshtastic mesh by role and observed links."'),
     ('content="A cluster-first, accessible view of Canada\'s Meshtastic mesh."',
      'content="A cluster-first, accessible view of Calgary\'s Meshtastic mesh."'),
     ("Retrieving the latest Canada snapshot.", "Retrieving the latest YYC snapshot."),
     ("Observations come from the Canadaverse Meshtastic MQTT (public default channels only). Lagoon uses no local radio.",
-     "Observations come from the Calgary (YYC) Meshtastic MQTT, read through MeshDash. Lagoon uses no local radio."),
+     "YYC Mesh is Calgary's custom Meshtastic mesh (LongModTurbo, main channel Custom): "
+     '<a href="https://yycmesh.com/">yycmesh.com</a>. Observations come from the YYC MQTT, read through MeshDash. '
+     "Lagoon uses no local radio."),
     ("Canada-wide totals for the last 24 hours.", "YYC totals for the last 24 hours."),
     ("Canada Mesh puts each province on its own island, laid out roughly west to east: from the MQTT topic (msh/CA/AB → Alberta), else the node's position, else its gateway's province. Nodes with none of these sit on the Canada (msh/CA) island. It is not a geographic map.",
      "Calgary Mesh groups YYC nodes into neighbourhoods by Meshtastic role: routers, clients and other devices. It is not a geographic map."),

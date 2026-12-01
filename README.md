@@ -10,6 +10,25 @@ Built on **[Krabs Lagoon](https://github.com/n30nex/Krabs-Lagoon)** by **n30nex*
 (used with permission), and on our editions [YYC Krabs Lagoon](https://github.com/wykweb/krabsyyc),
 [Bearspaw Den Mesh](https://github.com/wykweb/bearspaw-den) and [Canada Mesh](https://github.com/wykweb/canadamesh).
 
+## About YYC Mesh
+
+[YYC Mesh](https://yycmesh.com/) ([about](https://yycmesh.com/about)) is Calgary's **custom Meshtastic mesh**. It does not
+use the stock LongFast preset; radios run custom **LongModTurbo** settings and the main channel is **Custom** instead of
+LongFast.
+
+**Custom LongModTurbo settings** (Meshtastic app → Settings → LoRa):
+
+| Setting | Value |
+| --- | --- |
+| Use Preset | OFF |
+| Bandwidth | 500 |
+| Spread Factor | 11 |
+| Coding Rate | 8 |
+| Frequency Override | 902.6875 MHz |
+
+The public channel uses the default Primary Channel 0 settings (`Key: AQ==`); the main channel is named **Custom**
+instead of LongFast. The same information is on the site's **About** tab.
+
 ## Where the data comes from
 
 Calgary Mesh does **not** connect to any MQTT broker. Every minute `yyc_feeder.py` reads the state of
