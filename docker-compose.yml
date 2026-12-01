@@ -1,4 +1,4 @@
-# Calgary Mesh: YYC Meshtastic Krabs Lagoon, data read from MeshDash - https://calgarymesh.meshmonitoring.com
+# Calgary Mesh: YYC Meshtastic Krabs Lagoon, data read from MeshDash - https://bearclawyyc.meshmonitoring.com
 # No broker is contacted from this project; MeshDash is reached over the VPS's internal Docker network.
 # No secrets: both data sources are public read-only APIs.
 name: calgarymesh
@@ -85,11 +85,11 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=traefik-proxy
-      - traefik.http.routers.calgarymesh.rule=Host(`calgarymesh.meshmonitoring.com`)
-      - traefik.http.routers.calgarymesh.entrypoints=websecure
-      - traefik.http.routers.calgarymesh.tls=true
-      - traefik.http.routers.calgarymesh.tls.certresolver=letsencrypt
-      - traefik.http.services.calgarymesh.loadbalancer.server.port=80
+      - traefik.http.routers.bearclawyyc.rule=Host(`bearclawyyc.meshmonitoring.com`)
+      - traefik.http.routers.bearclawyyc.entrypoints=websecure
+      - traefik.http.routers.bearclawyyc.tls=true
+      - traefik.http.routers.bearclawyyc.tls.certresolver=letsencrypt
+      - traefik.http.services.bearclawyyc.loadbalancer.server.port=80
 
 volumes:
   site:

@@ -1,6 +1,6 @@
 # Calgary Mesh
 
-**Live:** https://calgarymesh.meshmonitoring.com
+**Live:** https://bearclawyyc.meshmonitoring.com
 
 The Calgary (YYC) **Meshtastic** edition of the Krabs Lagoon, with the Bearspaw Den artwork. Its sister site
 [Canada Mesh](https://canadamesh.meshmonitoring.com) ([repo](https://github.com/wykweb/canadamesh)) covers all of

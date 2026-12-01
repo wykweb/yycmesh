@@ -6,7 +6,7 @@ province islands become three role islands (YYC Routers / Clients / Others).
 from pathlib import Path
 import sys
 
-SITE = "https://calgarymesh.meshmonitoring.com/"
+SITE = "https://bearclawyyc.meshmonitoring.com/"
 
 INDEX = [
     ("<title>Canada Mesh | MeshMonitoring</title>", "<title>Calgary Mesh | MeshMonitoring</title>"),
@@ -17,7 +17,7 @@ INDEX = [
     ("<p>Meshtastic · Canadaverse MQTT</p>", "<p>Meshtastic · YYC via MeshDash</p>"),
     ('https://github.com/wykweb/canadamesh">GitHub</a>', 'https://github.com/wykweb/yycmesh">GitHub</a>'),
     ('<a href="https://canadamesh.meshmonitoring.com/">Canada Mesh</a>',
-     '<a href="https://canadamesh.meshmonitoring.com/">Canada Mesh</a><a href="https://calgarymesh.meshmonitoring.com/">Calgary Mesh</a>'),
+     '<a href="https://canadamesh.meshmonitoring.com/">Canada Mesh</a><a href="https://bearclawyyc.meshmonitoring.com/">Calgary Mesh</a>'),
     ('<a href="https://meshview2.meshmonitoring.com/">Packets</a>', '<a href="https://yycmeshview.meshmonitoring.com/">Packets</a>'),
     ('<a href="https://meshview2.meshmonitoring.com/">MeshView</a>', '<a href="https://yycmeshview.meshmonitoring.com/">YYC MeshView</a>'),
     ('content="Explore Canada\'s Meshtastic mesh from the Canadaverse MQTT, one island per province."',
