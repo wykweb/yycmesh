@@ -32,6 +32,7 @@ INDEX = [
     ('https://github.com/wykweb/canadamesh">GitHub</a>', 'https://github.com/wykweb/yycmesh">GitHub</a>'),
     ('<a href="https://canadamesh.meshmonitoring.com/">Canada Mesh</a>',
      '<a href="https://canadamesh.meshmonitoring.com/">Canada Mesh</a><a href="https://bearclawyyc.meshmonitoring.com/">Calgary Mesh</a>'),
+    ('<a href="https://ca.meshmonitoring.com/chat">Chat</a>', '<a href="https://yycmesh.meshmonitoring.com/chat">Chat</a>'),
     ('<a href="https://ca.meshmonitoring.com/map">Map</a>', '<a href="https://yycmesh.meshmonitoring.com/map">Map</a>'),
     ('<a href="https://ca.meshmonitoring.com/firehose">Packets</a>', '<a href="https://yycmesh.meshmonitoring.com/firehose">Packets</a>'),
     ('<a href="https://meshview2.meshmonitoring.com/">MeshView</a>',
