@@ -37,7 +37,7 @@ INDEX = [
     ('https://github.com/wykweb/bearspaw-den">GitHub</a>', 'https://github.com/wykweb/canadamesh">GitHub</a>'),
     ('<a href="https://bearspaw.meshmonitoring.com/">Bearspaw Den Mesh</a>',
      '<a href="https://bearspaw.meshmonitoring.com/">Bearspaw Den Mesh</a><a href="https://canadamesh.meshmonitoring.com/">Canada Mesh</a>'),
-    ('<a href="https://cartoyyc.meshmonitoring.com/">Map</a>', '<a href="https://meshdash.meshmonitoring.com/">Map</a>'),
+    ('<a href="https://cartoyyc.meshmonitoring.com/">Map</a>', '<a href="https://ca.meshmonitoring.com/map">Map</a>'),
     ('<a href="https://corescopeyyc.meshmonitoring.com/#/packets">Packets</a>', '<a href="https://ca.meshmonitoring.com/firehose">Packets</a>'),
     ('<a href="https://cartoyyc.meshmonitoring.com/">YYC Map</a><a href="https://corescopeyyc.meshmonitoring.com/#/packets">YYC Packets</a>',
      '<a href="https://meshdash.meshmonitoring.com/">MeshDash</a><a href="https://meshview2.meshmonitoring.com/">MeshView</a>'),
